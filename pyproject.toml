@@ -1,0 +1,17 @@
+[project]
+name = "smart-cashier-cv"
+version = "0.1.0"
+description = "Live-camera product recognition and web cashier foundation"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["backend/tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]

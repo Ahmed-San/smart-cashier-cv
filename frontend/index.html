@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>الكاشير الذكي | Smart Cashier CV</title>
+  <link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">COMPUTER VISION · WEB POS</p>
+      <h1>الكاشير الذكي</h1>
+    </div>
+    <span class="status-pill" id="api-status">جاري الاتصال بالخادم...</span>
+  </header>
+
+  <main class="layout">
+    <section class="panel camera-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">LIVE RECOGNITION</p>
+          <h2>التعرّف المباشر على المنتج</h2>
+        </div>
+        <span class="live-indicator" id="camera-state">متوقف</span>
+      </div>
+
+      <div class="video-frame">
+        <video id="camera-video" autoplay muted playsinline></video>
+        <div class="video-placeholder" id="camera-placeholder">
+          <span class="camera-symbol">◉</span>
+          <strong>ستظهر صورة الكاميرا هنا</strong>
+          <small>وجّه المنتج أمام الكاميرا دون الحاجة إلى التقاط صورة يدويًا.</small>
+        </div>
+      </div>
+
+      <div class="camera-actions">
+        <button class="button primary" id="start-camera">تشغيل الكاميرا</button>
+        <button class="button secondary" id="stop-camera" disabled>إيقاف الكاميرا</button>
+      </div>
+
+      <div class="notice" id="recognition-message" role="status">
+        لم يتم ربط نموذج التعرف بعد. يمكن تجربة واجهة الكاميرا وإدارة المنتجات حاليًا.
+      </div>
+
+      <div class="result-card">
+        <div>
+          <p class="eyebrow">RECOGNITION RESULT</p>
+          <h3 id="recognized-name">لا يوجد منتج متعرّف عليه</h3>
+          <p class="muted" id="recognized-detail">ستظهر نتيجة النموذج هنا بعد دمجه.</p>
+        </div>
+        <button class="button primary" id="add-recognized" disabled>إضافة للسلة</button>
+      </div>
+    </section>
+
+    <aside class="side-column">
+      <section class="panel">
+        <p class="eyebrow">PRODUCT CATALOG</p>
+        <h2>تسجيل منتج</h2>
+        <form id="product-form" class="product-form">
+          <label>اسم المنتج<input id="product-name" name="name" required maxlength="160" placeholder="مثال: عصير برتقال"></label>
+          <label>التصنيف <span class="optional">اختياري</span><input id="product-category" name="category" maxlength="100" placeholder="مشروبات"></label>
+          <label>السعر<input id="product-price" name="price" type="number" min="0" step="0.01" required placeholder="0.00"></label>
+          <button class="button primary full-width" type="submit">حفظ بيانات المنتج</button>
+          <p class="small muted">هذه النسخة تحفظ بيانات المنتج الأساسية. ربط صور المنتج المرجعية بالنموذج سيضاف في مرحلة تجهيز نظام التعرّف.</p>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading compact-heading">
+          <div><p class="eyebrow">LOCAL CATALOG</p><h2>المنتجات المسجلة</h2></div>
+          <span class="count" id="product-count">0</span>
+        </div>
+        <div class="product-list" id="product-list"><p class="muted">لا توجد منتجات مسجلة بعد.</p></div>
+      </section>
+
+      <section class="panel cart-panel">
+        <div class="section-heading compact-heading">
+          <div><p class="eyebrow">CURRENT SALE</p><h2>سلة البيع التجريبية</h2></div>
+          <button class="text-button" id="clear-cart" disabled>تفريغ</button>
+        </div>
+        <div id="cart-list" class="product-list"><p class="muted">السلة فارغة.</p></div>
+        <div class="total-row"><span>الإجمالي</span><strong id="cart-total">0.00</strong></div>
+        <p class="small muted">السلة تجريبية داخل المتصفح فقط؛ لا توجد عملية دفع أو حفظ مبيعات في هذه النسخة.</p>
+      </section>
+    </aside>
+  </main>
+
+  <footer>Smart Cashier CV · Foundation build · لا يتم حفظ إطارات الكاميرا على الخادم في هذا النموذج الأولي.</footer>
+  <script type="module" src="src/js/app.js"></script>
+</body>
+</html>

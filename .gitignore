@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Virtual environments and local secrets
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Local databases and runtime files
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Private data: raw, interim and processed datasets
+# Keep only README.md and .gitkeep files in these folders.
+data/raw/**
+!data/raw/**/
+!data/raw/**/README.md
+!data/raw/**/.gitkeep
+data/interim/**
+!data/interim/**/
+!data/interim/**/README.md
+!data/interim/**/.gitkeep
+data/processed/**
+!data/processed/**/
+!data/processed/**/README.md
+!data/processed/**/.gitkeep
+
+# Trained model artifacts / checkpoints
+models/**
+!models/README.md
+!models/.gitkeep
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.h5
+*.keras
+*.ckpt
+
+# Notebooks
+.ipynb_checkpoints/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
